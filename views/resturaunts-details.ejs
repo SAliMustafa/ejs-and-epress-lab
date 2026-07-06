@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include('partials/nav') %>
+    <h1>Details</h1>
+    <p> Resturaunt Name: <%= resturaunt.name %> </p>
+    <p> Address: <%= resturaunt.address %> </p>
+    
+    <% if(resturaunt.isOpen){%>
+        <p> Open Status: Open</p>
+    <% } else { %>
+        <p> Open Status: Closed</p>
+    <% } %>
+    <p> Phone #: +973 <%= resturaunt.phone %></p>
+    <br>
+    <br>
+    <% for (let oneResturaunt of resturaunt.menu) {%>
+          <ul>
+            <li><%=oneResturaunt.name%> </li> 
+            <li>Price: <%= oneResturaunt.price %>BD</li>
+            <li>Rating: <%= oneResturaunt.rating %></li>
+        </ul>
+            
+    <% } %>
+</body>
+</html>
